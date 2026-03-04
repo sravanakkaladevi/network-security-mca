@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PEC321 - Network Security Complete Study Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper:#fdf9f0;--paper2:#fffef5;--lines:#c8d8e8;--ink:#2c2c4a;
+  --red:#e8433a;--blue:#2563c7;--green:#2a9d3a;--orange:#f07c1a;
+  --purple:#7c3abd;--teal:#1a9b8a;--yellow:#f5c800;--pink:#e84393;
+  --brown:#8b5e3c;--navy:#1a2e6b;--shadow:rgba(0,0,0,0.13);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#d4cfc4;background-image:repeating-linear-gradient(45deg,#ccc8bb 0,#ccc8bb 1px,transparent 0,transparent 50%);background-size:12px 12px;font-family:'Caveat',cursive;color:var(--ink);padding:20px;min-height:100vh;}
+.notebook{max-width:1150px;margin:0 auto;background:var(--paper);border-radius:4px;box-shadow:6px 6px 30px rgba(0,0,0,0.3),-2px -2px 8px rgba(255,255,255,0.5);position:relative;overflow:hidden;}
+.spiral{position:absolute;left:0;top:0;bottom:0;width:52px;background:#e8e0d0;border-right:3px solid #c8bfa8;z-index:10;display:flex;flex-direction:column;align-items:center;padding-top:36px;gap:34px;}
+.hole{width:22px;height:22px;background:#d4cfc4;border-radius:50%;border:2.5px solid #b0a898;box-shadow:inset 1px 1px 3px rgba(0,0,0,0.2);}
+.content{margin-left:52px;padding:24px 36px 48px 28px;background-image:repeating-linear-gradient(to bottom,transparent 0px,transparent 35px,var(--lines) 35px,var(--lines) 36px);background-size:100% 36px;background-position:0 60px;min-height:100%;}
+.content::before{content:'';position:absolute;left:96px;top:0;bottom:0;width:2px;background:rgba(232,67,58,0.35);z-index:5;}
+
+/* TITLE */
+h1.main-title{font-family:'Permanent Marker',cursive;font-size:2rem;color:var(--navy);text-align:center;margin-bottom:4px;line-height:1.2;text-shadow:3px 3px 0 rgba(26,46,107,0.12);}
+.course-badge{text-align:center;margin-bottom:6px;}
+.badge{display:inline-block;background:var(--navy);color:#fff;font-family:'Patrick Hand',cursive;font-size:1rem;padding:5px 18px;border-radius:20px;margin:2px 4px;}
+.subtitle{text-align:center;font-size:1.1rem;color:var(--purple);margin-bottom:24px;font-weight:600;}
+.doodle-line{border:none;border-top:3px dashed #d0c8b8;margin:10px 0 18px 0;}
+
+/* UNIT HEADER */
+.unit-header{font-family:'Permanent Marker',cursive;font-size:1.8rem;padding:10px 18px;border-radius:10px 10px 0 0;margin-bottom:0;display:flex;align-items:center;gap:10px;color:#fff;}
+.u1-h{background:linear-gradient(135deg,#2563c7,#1a2e6b);}
+.u2-h{background:linear-gradient(135deg,#1a9b8a,#0d6b5e);}
+.u3-h{background:linear-gradient(135deg,#7c3abd,#4a1a80);}
+.u4-h{background:linear-gradient(135deg,#e8433a,#a0241e);}
+.u5-h{background:linear-gradient(135deg,#f07c1a,#b04a00);}
+
+/* SECTION WRAPPER */
+.unit-wrap{margin-bottom:32px;border-radius:10px;overflow:hidden;box-shadow:3px 5px 15px var(--shadow);}
+.unit-body{background:var(--paper2);padding:20px 22px;border:2.5px solid;border-top:none;}
+.u1-body{border-color:#2563c7;}
+.u2-body{border-color:#1a9b8a;}
+.u3-body{border-color:#7c3abd;}
+.u4-body{border-color:#e8433a;}
+.u5-body{border-color:#f07c1a;}
+
+/* Topic sections within unit */
+.topic{margin-bottom:18px;}
+.topic-title{font-family:'Permanent Marker',cursive;font-size:1.2rem;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+
+/* Flow elements */
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0;}
+.flow-block{border:2.5px solid;border-radius:8px;padding:6px 12px;font-size:1rem;font-weight:600;font-family:'Patrick Hand',cursive;text-align:center;min-width:70px;background:white;box-shadow:2px 2px 0 rgba(0,0,0,0.08);line-height:1.3;}
+.arrow{font-size:1.5rem;font-weight:bold;flex-shrink:0;line-height:1;}
+.down-arrow{display:block;text-align:center;font-size:1.4rem;margin:2px 0;}
+
+/* Color helpers */
+.b-blue{border-color:var(--blue);color:var(--blue);}
+.b-teal{border-color:var(--teal);color:var(--teal);}
+.b-green{border-color:var(--green);color:var(--green);}
+.b-red{border-color:var(--red);color:var(--red);}
+.b-orange{border-color:var(--orange);color:var(--orange);}
+.b-purple{border-color:var(--purple);color:var(--purple);}
+.b-pink{border-color:var(--pink);color:var(--pink);}
+.b-navy{border-color:var(--navy);color:var(--navy);}
+.b-brown{border-color:var(--brown);color:var(--brown);}
+.bg-blue{background:#e8f0fc!important;}
+.bg-teal{background:#e0f7f4!important;}
+.bg-green{background:#e6f9e8!important;}
+.bg-red{background:#fce8e7!important;}
+.bg-orange{background:#fff0e0!important;}
+.bg-purple{background:#f3e8ff!important;}
+.bg-navy{background:#e8ecf8!important;}
+.bg-pink{background:#fff0f8!important;}
+
+/* Grid layouts */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:8px 0;}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0;}
+
+/* Info cards */
+.card{border:2.5px solid;border-radius:10px;padding:12px 14px;background:white;}
+.card h4{font-family:'Permanent Marker',cursive;font-size:1rem;margin-bottom:7px;}
+.card-body{font-family:'Patrick Hand',cursive;font-size:0.95rem;line-height:1.75;}
+
+/* Note */
+.note{background:#fffde7;border:2px dashed #f5c800;border-radius:8px;padding:7px 13px;font-size:1rem;margin-top:10px;display:inline-flex;align-items:center;gap:6px;color:#7a6000;font-family:'Patrick Hand',cursive;}
+
+/* Attack box */
+.attack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0;}
+.attack-card{border:2.5px solid var(--red);border-radius:9px;padding:10px 12px;background:#fff5f5;}
+.attack-card h5{font-family:'Permanent Marker',cursive;font-size:0.95rem;color:var(--red);margin-bottom:5px;}
+.attack-card p{font-family:'Patrick Hand',cursive;font-size:0.9rem;color:#444;line-height:1.5;}
+
+/* Formula box */
+.formula{font-family:'Patrick Hand',cursive;background:white;border:2px solid;border-radius:6px;padding:4px 10px;font-size:0.95rem;display:inline-block;margin:2px 3px;}
+.f-blue{border-color:var(--blue);color:var(--blue);}
+.f-teal{border-color:var(--teal);color:var(--teal);}
+.f-orange{border-color:var(--orange);color:var(--orange);}
+.f-red{border-color:var(--red);color:var(--red);}
+.f-green{border-color:var(--green);color:var(--green);}
+.f-purple{border-color:var(--purple);color:var(--purple);}
+
+/* CIA triad */
+.cia-box{display:flex;gap:12px;justify-content:center;margin:10px 0;flex-wrap:wrap;}
+.cia-item{border:3px solid;border-radius:50%;width:100px;height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:'Patrick Hand',cursive;font-size:0.9rem;font-weight:bold;}
+
+/* Tape decoration */
+.tape{position:absolute;top:-8px;left:50%;transform:translateX(-50%) rotate(-1.5deg);background:rgba(255,240,130,0.65);border:1px solid rgba(200,180,80,0.3);width:70px;height:20px;border-radius:2px;z-index:2;}
+
+/* Feistel */
+.feistel{border:2.5px solid var(--blue);border-radius:10px;padding:10px 14px;background:#eef4ff;margin:8px 0;}
+.feistel .lbl{font-family:'Permanent Marker',cursive;font-size:0.9rem;color:var(--blue);margin-bottom:6px;}
+
+/* Person boxes for DH, key exchange */
+.person{border:2.5px solid;border-radius:10px;padding:12px;text-align:center;}
+.person h4{font-family:'Permanent Marker',cursive;font-size:1.1rem;margin-bottom:8px;}
+
+/* AES steps */
+.aes-step{border:2.5px solid var(--green);border-radius:8px;padding:9px 6px;text-align:center;background:#f0fff2;font-family:'Patrick Hand',cursive;font-size:0.9rem;color:var(--green);font-weight:bold;}
+.aes-step .e{font-size:1.3rem;display:block;margin-bottom:3px;}
+
+/* Hash */
+.hash-fn{border:3px solid;border-radius:50%;width:72px;height:72px;display:flex;align-items:center;justify-content:center;background:var(--purple);color:white;font-family:'Permanent Marker',cursive;font-size:0.85rem;text-align:center;flex-shrink:0;}
+
+/* PKI chain */
+.pki-chain{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0;}
+.pki-box{border:2.5px solid var(--red);border-radius:8px;padding:8px 14px;background:#fff5f5;font-family:'Patrick Hand',cursive;font-size:0.95rem;text-align:center;color:var(--red);font-weight:bold;}
+
+/* Smart card */
+.sc-box{border:2.5px solid var(--brown);border-radius:12px;padding:12px;background:#fdf5ee;}
+
+/* Kerberos */
+.kerb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0;}
+
+/* VPN tunnel */
+.tunnel{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0;}
+.tunnel-box{border:3px solid;border-radius:8px;padding:8px 12px;font-family:'Patrick Hand',cursive;font-size:0.95rem;text-align:center;font-weight:bold;}
+
+/* Responsive */
+@media(max-width:700px){
+  .grid2,.grid3,.grid4,.attack-grid,.kerb-grid{grid-template-columns:1fr;}
+  h1.main-title{font-size:1.5rem;}
+  .content{padding:14px 12px 30px 14px;}
+}
+</style>
+</head>
+<body>
+<div class="notebook">
+<div class="spiral">
+  <div class="hole"></div><div class="hole"></div><div class="hole"></div><div class="hole"></div>
+  <div class="hole"></div><div class="hole"></div><div class="hole"></div><div class="hole"></div>
+  <div class="hole"></div><div class="hole"></div><div class="hole"></div><div class="hole"></div>
+  <div class="hole"></div><div class="hole"></div><div class="hole"></div><div class="hole"></div>
+  <div class="hole"></div><div class="hole"></div><div class="hole"></div><div class="hole"></div>
+  <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+</div>
+
+<div class="content">
+
+<h1 class="main-title">🔐 PEC321 — Network Security</h1>
+<div class="course-badge">
+  <span class="badge">Osmania University MCA</span>
+  <span class="badge">3 Credits</span>
+  <span class="badge">2025–2026</span>
+</div>
+<p class="subtitle">✏️ Complete Visual Study Notes — All 5 Units ✏️</p>
+<hr class="doodle-line">
+
+<!-- ════════════════════════ UNIT I ════════════════════════ -->
+<div class="unit-wrap">
+<div class="unit-header u1-h">📘 Unit I — Introduction to Network Security</div>
+<div class="unit-body u1-body">
+
+  <!-- Security Attributes -->
+  <div class="topic">
+    <div class="topic-title" style="color:var(--blue)">🛡️ Security Attributes (CIA + extras)</div>
+    <div class="cia-box">
+      <div class="cia-item" style="border-color:var(--blue);color:var(--blue);background:#e8f0fc">🔒<br>Confidentiality<br><span style="font-size:0.75rem;font-weight:normal">Only authorized can read</span></div>
+      <div class="cia-item" style="border-color:var(--green);color:var(--green);background:#e6f9e8">✅<br>Integrity<br><span style="font-size:0.75rem;font-weight:normal">Data not tampered</span></div>
+      <div class="cia-item" style="border-color:var(--orange);color:var(--orange);background:#fff0e0">⚡<br>Availability<br><span style="font-size:0.75rem;font-weight:normal">System always accessible</span></div>
+      <div class="cia-item" style="border-color:var(--purple);color:var(--purple);background:#f3e8ff">🪪<br>Authenticity<br><span style="font-size:0.75rem;font-weight:normal">Identity verified</span></div>
+      <div class="cia-item" style="border-color:var(--red);color:var(--red);background:#fce8e7">📜<br>Non-Repudiation<br><span style="font-size:0.75rem;font-weight:normal">Can't deny actions</span></div>
+      <div class="cia-item" style="border-color:var(--teal);color:var(--teal);background:#e0f7f4">🗝️<br>Authorization<br><span style="font-size:0.75rem;font-weight:normal">Permission granted</span></div>
+      <div class="cia-item" style="border-color:var(--pink);color:var(--pink);background:#fff0f8">🎭<br>Anonymity<br><span style="font-size:0.75rem;font-weight:normal">Identity hidden</span></div>
+    </div>
+  </div>
+
+  <hr class="doodle-line">
+
+  <!-- Types of Attacks -->
+  <div class="topic">
+    <div class="topic-title" style="color:var(--red)">⚔️ Types of Attacks</div>
+    <div class="attack-grid">
+      <div class="attack-card">
+        <h5>💣 DoS / DDoS</h5>
+        <p>Denial of Service — Overwhelms server with fake requests so legitimate users can't connect.<br>DDoS = Distributed (many sources)</p>
+        <div class="flow" style="margin-top:6px;">
+          <div class="flow-block b-red bg-red" style="font-size:0.85rem">Many Bots</div>
+          <span class="arrow" style="color:var(--red);font-size:1.2rem">→</span>
+          <div class="flow-block b-red" style="font-size:0.85rem">Flood Server</div>
+          <span class="arrow" style="color:var(--red);font-size:1.2rem">→</span>
+          <div class="flow-block b-red bg-red" style="font-size:0.85rem">🔴 Server Down</div>
+        </div>
+      </div>
+      <div class="attack-card">
+        <h5>🎭 IP Spoofing</h5>
+        <p>Attacker fakes their IP address to impersonate a trusted host and bypass security filters.</p>
+        <div class="flow" style="margin-top:6px;">
+          <div class="flow-block b-red bg-red" style="font-size:0.85rem">Attacker<br>IP: X</div>
+          <span class="arrow" style="color:var(--red);font-size:1.2rem">→</span>
+          <div class="flow-block b-red" style="font-size:0.85rem">Fake IP<br>sends: Y</div>
+          <span class="arrow" style="color:var(--red);font-size:1.2rem">→</span>
+          <div class="flow-block b-red bg-red" style="font-size:0.85rem">Server<br>trusts Y</div>
+        </div>
+      </div>
+      <div class="attack-card">
+        <h5>🔁 Replay Attack</h5>
+        <p>Attacker captures valid data and retransmits it later to deceive the receiver.</p>
+        <div class="flow" style="margin-top:6px;">
+          <div class="flow-block b-red bg-red" style="font-size:0.85rem">Capture<br>Packet</div>
+          <span class="arrow" style="color:var(--red);font-size:1.2rem">→</span>
+          <div class="flow-block b-red" style="font-size:0.85rem">Wait &<br>Replay</div>
+          <span class="arrow" style="color:var(--red);font-size:1.2rem">→</span>
+          <div class="flow-block b-red bg-red" style="font-size:0.85rem">Server<br>deceived</div>
+        </div>
+      </div>
+      <div class="attack-card" style="grid-column:1/4">
+        <h5>🕵️ Man-in-the-Middle (MITM)</h5>
+        <p>Attacker intercepts communication between two parties without their knowledge, can read, modify, or inject messages.</p>
+        <div class="flow">
+          <div class="flow-block b-blue bg-blue" style="font-size:0.85rem">👩 Alice</div>
+          <span class="arrow" style="color:var(--red);font-size:1.2rem">→</span>
+          <div class="flow-block b-red bg-red" style="font-size:0.85rem">😈 Attacker<br>(intercepts)</div>
+          <span class="arrow" style="color:var(--red);font-size:1.2rem">→</span>
+          <div class="flow-block b-blue bg-blue" style="font-size:0.85rem">👨 Bob</div>
+          <div style="font-family:'Patrick Hand',cursive;font-size:0.9rem;color:#888;margin-left:8px">← Alice thinks she's talking to Bob directly!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="doodle-line">
+
+  <!-- Threats -->
+  <div class="topic">
+    <div class="topic-title" style="color:var(--orange)">🦠 General Threats — Worms, Viruses & Trojans</div>
+    <div class="grid3">
+      <div class="card" style="border-color:var(--red);">
+        <h4 style="color:var(--red)">🦠 Virus</h4>
+        <div class="card-body">
+          Attaches to legitimate files.<br>
+          Needs <b>human action</b> to spread (opening file).<br>
+          Corrupts or deletes data.<br>
+          Example: ILOVEYOU virus
+        </div>
+      </div>
+      <div class="card" style="border-color:var(--orange);">
+        <h4 style="color:var(--orange)">🪱 Worm</h4>
+        <div class="card-body">
+          Self-replicating — <b>no human needed</b>.<br>
+          Spreads across networks automatically.<br>
+          Consumes bandwidth & resources.<br>
+          Example: WannaCry worm
+        </div>
+      </div>
+      <div class="card" style="border-color:var(--purple);">
+        <h4 style="color:var(--purple)">🐴 Trojan</h4>
+        <div class="card-body">
+          Disguised as legitimate software.<br>
+          Creates <b>backdoor</b> for attackers.<br>
+          Doesn't self-replicate.<br>
+          Example: RAT (Remote Access Trojan)
+        </div>
+      </div>
+    </div>
+    <div class="note">📝 Key difference: Virus needs host file, Worm is standalone, Trojan looks legitimate but is malicious!</div>
+  </div>
+
+</div><!-- end u1-body -->
+</div><!-- end unit-wrap -->
+
+
+<!-- ════════════════════════ UNIT II ════════════════════════ -->
+<div class="unit-wrap">
+<div class="unit-header u2-h">📗 Unit II — Cryptography (Secret & Public Key)</div>
+<div class="unit-body u2-body">
+
+  <!-- DES -->
+  <div class="topic">
+    <div class="topic-title" style="color:var(--teal)">🔵 DES — Data Encryption Standard</div>
+    <div class="flow">
+      <div class="flow-block b-teal bg-teal">📄 Plaintext<br><small>(64-bit)</small></div>
+      <span class="arrow" style="color:var(--teal)">→</span>
+      <div class="flow-block b-teal">🔀 Initial<br>Permutation</div>
+      <span class="arrow" style="color:var(--teal)">→</span>
+      <div style="display:flex;flex-direction:column;gap:5px;">
+        <div class="flow-block b-teal bg-teal" style="font-size:0.9rem">L₀ Left 32-bit</div>
+        <div class="flow-block b-pink bg-pink" style="font-size:0.9rem">R₀ Right 32-bit</div>
+      </div>
+      <span class="arrow" style="color:var(--teal)">→</span>
+      <div class="feistel" style="flex:1;min-width:200px;">
+        <div class="lbl">🔁 16 Feistel Rounds</div>
+        <div class="flow" style="gap:5px;">
+          <div class="flow-block b-pink" style="font-size:0.85rem;padding:4px 8px">Rᵢ₋₁</div>
+          <span class="arrow" style="color:var(--teal);font-size:1.1rem">→</span>
+          <div class="flow-block b-orange bg-orange" style="font-size:0.85rem;padding:4px 8px">F(Rᵢ₋₁, Kᵢ)</div>
+          <span class="arrow" style="color:var(--teal);font-size:1.1rem">→</span>
+          <div class="flow-block b-teal bg-teal" style="font-size:0.85rem;padding:4px 8px">⊕ Lᵢ₋₁</div>
+        </div>
+        <div style="font-family:'Patrick Hand',cursive;font-size:0.88rem;color:#555;margin-top:5px">🔑 56-bit key → 16 subkeys K₁…K₁₆</div>
+      </div>
+      <span class="arrow" style="color:var(--teal)">→</span>
+      <div class="flow-block b-purple bg-purple">🔄 Swap</div>
+      <span class="arrow" style="color:var(--teal)">→</span>
+      <div class="flow-block b-teal">📋 Final<br>Perm</div>
+      <span class="arrow" style="color:var(--teal)">→</span>
+      <div class="flow-block b-green bg-green">🔒 Cipher<br>64-bit</div>
+    </div>
+    <div class="note">📝 Symmetric, 56-bit key, 64-bit block, 16 rounds — now considered WEAK, replaced by AES</div>
+  </div>
+
+  <hr class="doodle-line">
+
+  <!-- 3DES -->
+  <div class="topic">
+    <div class="topic-title" style="color:var(--teal)">🟢 Triple DES (3DES) — EDE Mode</div>
+    <div class="flow">
+      <div class="flow-block b-teal bg-teal">📄 Plaintext</div>
+      <span class="arrow" style="color:var(--teal)">→</span>
+      <div class="flow-block b-teal" style="border-width:3px">🔐 E(K₁)<br>Encrypt</div>
+      <span class="arrow" style="color:var(--teal)">→</span>
+      <div class="flow-block b-red bg-red">🔓 D(K₂)<br>Decrypt</div>
+      <span class="arrow" style="color:var(--teal)">→</span>
+      <div class="flow-block b-teal" style="border-width:3px">🔐 E(K₃)<br>Encrypt</div>
+      <span class="arrow" style="color:var(--teal)">→</span>
+      <div class="flow-block b-green bg-green">🔒 Ciphertext</div>
+    </div>
+    <div class="note">📝 168-bit key (3×56), backward compatible with DES if K₁=K₂=K₃, used in banking/legacy</div>
+  </div>
+
+  <hr class="doodle-line">
+
+  <!-- AES -->
+  <div class="topic">
+    <div class="topic-title" style="color:var(--green)">🟩 AES — Advanced Encryption Standard</div>
+    <div class="flow" style="margin-bottom:10px;">
+      <div class="flow-block b-green bg-green">📄 Plaintext<br>128-bit</div>
+      <span class="arrow" style="color:var(--green)">→</span>
+      <div class="flow-block b-green">➕ Initial<br>AddRoundKey</div>
+      <span class="arrow" style="color:var(--green)">→</span>
+      <div style="font-family:'Permanent Marker',cursive;color:var(--green);text-align:center;font-size:0.9rem">N<br>Rounds</div>
+      <span class="arrow" style="color:var(--green)">→</span>
+      <div class="flow-block b-green bg-green">🔒 Ciphertext</div>
+    </div>
+    <div class="grid4">
+      <div class="aes-step"><span class="e">🔡</span>SubBytes<div style="font-size:0.78rem;font-weight:normal;color:#555;margin-top:2px">S-Box substitution</div></div>
+      <div class="aes-step"><span class="e">↔️</span>ShiftRows<div style="font-size:0.78rem;font-weight:normal;color:#555;margin-top:2px">Cyclic row shifts</div></div>
+      <div class="aes-step"><span class="e">🔀</span>MixColumns<div style="font-size:0.78rem;font-weight:normal;color:#555;margin-top:2px">GF(2⁸) multiply</div></div>
+      <div class="aes-step"><span class="e">⊕</span>AddRoundKey<div style="font-size:0.78rem;font-weight:normal;color:#555;margin-top:2px">XOR round key</div></div>
+    </div>
+    <div style="margin-top:8px;font-family:'Patrick Hand',cursive;">
+      <span class="formula f-green">128-bit → 10 rounds</span>
+      <span class="formula f-green">192-bit → 12 rounds</span>
+      <span class="formula f-green">256-bit → 14 rounds</span>
+    </div>
+    <div class="note">📝 Current gold standard — used in WPA2, TLS, file encryption. Much stronger than DES!</div>
+  </div>
+
+  <hr class="doodle-line">
+
+  <!-- Key Distribution -->
+  <div class="topic">
+    <div class="topic-title" style="color:var(--teal)">🔑 Key Distribution Problem & Solutions</div>
+    <div class="grid2">
+      <div class="card" style="border-color:var(--red);">
+        <h4 style="color:var(--red)">❌ Problem</h4>
+        <div class="card-body">
+          How do Alice & Bob share a secret key securely without meeting in person?<br>
+          If you send key over insecure channel → attacker intercepts it!
+        </div>
+      </div>
+      <div class="card" style="border-color:var(--green);">
+        <h4 style="color:var(--green)">✅ Solutions</h4>
+        <div class="card-body">
+          1️⃣ Physical exchange (meet in person)<br>
+          2️⃣ Trusted Key Distribution Center (KDC)<br>
+          3️⃣ Diffie-Hellman key exchange<br>
+          4️⃣ Public Key Infrastructure (PKI)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="doodle-line">
+
+  <!-- RSA -->
+  <div class="topic">
+    <div class="topic-title" style="color:var(--red)">🔴 RSA — Public Key Cryptography</div>
+    <div class="grid2">
+      <div>
+        <div class="card" style="border-color:var(--red);margin-bottom:10px;">
+          <h4 style="color:var(--red)">🗝️ Key Generation Steps</h4>
+          <div class="card-body">
+            ① Choose large primes <span class="formula f-red">p</span> and <span class="formula f-red">q</span><br>
+            ② Compute <span class="formula f-red">n = p × q</span><br>
+            ③ φ(n) = (p−1)(q−1)<br>
+            ④ Choose <span class="formula f-red">e</span>: gcd(e, φ) = 1<br>
+            ⑤ Compute <span class="formula f-red">d</span>: d·e ≡ 1 (mod φ)<br>
+            <div style="margin-top:8px;">📢 Public Key: (e,n) &nbsp; 🔒 Private Key: (d,n)</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="flow" style="flex-direction:column;align-items:stretch;gap:6px;">
+          <div class="flow-block b-red bg-red" style="text-align:center">📨 Message M</div>
+          <span class="down-arrow" style="color:var(--red)">↓</span>
+          <div class="flow-block b-red" style="text-align:center">🔐 C = Mᵉ mod n &nbsp;(use Public Key)</div>
+          <span class="down-arrow" style="color:var(--red)">↓</span>
+          <div class="flow-block b-orange bg-orange" style="text-align:center">🔒 Ciphertext C</div>
+          <span class="down-arrow" style="color:var(--red)">↓</span>
+          <div class="flow-block b-red" style="text-align:center">🔓 M = Cᵈ mod n &nbsp;(use Private Key)</div>
+          <span class="down-arrow" style="color:var(--red)">↓</span>
+          <div class="flow-block b-green bg-green" style="text-align:center">📨 Original Message M</div>
+        </div>
+      </div>
+    </div>
+    <div class="note">📝 Asymmetric — 2 different keys. Security based on difficulty of factoring large numbers. Used in HTTPS, digital signatures.</div>
+  </div>
+
+  <hr class="doodle-line">
+
+  <!-- ECC -->
+  <div class="topic">
+    <div class="topic-title" style="color:var(--purple)">🟣 ECC — Elliptic Curve Cryptography</div>
+    <div class="grid2">
+      <div class="card" style="border-color:var(--purple);">
+        <h4 style="color:var(--purple)">📐 What is ECC?</h4>
+        <div class="card-body">
+          Based on algebraic structure of <b>elliptic curves</b> over finite fields.<br>
+          Equation: <span class="formula f-purple">y² = x³ + ax + b</span><br>
+          Provides same security as RSA with <b>much smaller keys!</b><br><br>
+          RSA 2048-bit ≈ ECC 224-bit 🎯
+        </div>
+      </div>
+      <div class="card" style="border-color:var(--purple);">
+        <h4 style="color:var(--purple)">✅ Advantages of ECC</h4>
+        <div class="card-body">
+          🔋 <b>Less computation</b> — ideal for mobile<br>
+          🔑 <b>Smaller key sizes</b> — faster operations<br>
+          📶 <b>Less bandwidth</b> — good for IoT<br>
+          🛡️ <b>Strong security</b> — discrete log on EC hard<br>
+          Used in: Bitcoin, TLS 1.3, SSH
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="doodle-line">
+
+  <!-- Diffie-Hellman -->
+  <div class="topic">
+    <div class="topic-title" style="color:var(--orange)">🟠 Diffie-Hellman Key Exchange</div>
+    <div style="text-align:center;margin-bottom:10px;">
+      <span style="display:inline-block;border:2.5px solid var(--orange);border-radius:10px;padding:7px 18px;background:#fff8f0;font-family:'Patrick Hand',cursive;">
+        🌐 Public: <span class="formula f-orange">p (prime)</span> and <span class="formula f-orange">g (generator)</span>
+      </span>
+    </div>
+    <div class="grid3">
+      <div class="person" style="border-color:var(--orange);">
+        <h4 style="color:var(--orange)">👩 Alice</h4>
+        <div class="card-body">
+          🎲 Secret: <span class="formula f-orange">a</span><br>
+          Compute: <span class="formula f-orange">A = gᵃ mod p</span><br>
+          📤 Send A to Bob<br>
+          📥 Receive B<br>
+          🔑 Key = <span class="formula f-orange">Bᵃ mod p</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:10px 0;">
+        <div style="font-family:'Permanent Marker',cursive;color:var(--orange);font-size:1.1rem;">A →</div>
+        <div style="font-family:'Patrick Hand',cursive;font-size:0.85rem;color:#999">public exchange</div>
+        <div style="font-family:'Permanent Marker',cursive;color:var(--orange);font-size:1.1rem;">← B</div>
+        <div style="border:2.5px solid var(--green);border-radius:8px;padding:8px 12px;background:#e8ffe8;font-family:'Patrick Hand',cursive;font-size:0.9rem;color:var(--green);text-align:center;font-weight:bold;">🤝 Shared Secret<br>S = gᵃᵇ mod p</div>
+      </div>
+      <div class="person" style="border-color:var(--orange);">
+        <h4 style="color:var(--orange)">👨 Bob</h4>
+        <div class="card-body">
+          🎲 Secret: <span class="formula f-orange">b</span><br>
+          Compute: <span class="formula f-orange">B = gᵇ mod p</span><br>
+          📤 Send B to Alice<br>
+          📥 Receive A<br>
+          🔑 Key = <span class="formula f-orange">Aᵇ mod p</span>
+        </div>
+      </div>
+    </div>
+    <div class="note">📝 Never transmits the secret! Eavesdropper sees A & B but can't compute gᵃᵇ (discrete log problem). Foundation of TLS!</div>
+  </div>
+
+  <hr class="doodle-line">
+
+  <!-- Java Crypto + Attacks -->
+  <div class="topic">
+    <div class="topic-title" style="color:var(--teal)">☕ Java Cryptography Extensions (JCE) & Attacks</div>
+    <div class="grid2">
+      <div class="card" style="border-color:var(--teal);">
+        <h4 style="color:var(--teal)">☕ JCE Overview</h4>
+        <div class="card-body">
+          Java framework providing cryptographic APIs.<br>
+          Supports: AES, DES, RSA, SHA, HMAC<br>
+          Key classes: <b>Cipher, KeyGenerator, MessageDigest, Signature</b><br>
+          Provider model: Sun, BouncyCastle etc.
+        </div>
+      </div>
+      <div class="card" style="border-color:var(--red);">
+        <h4 style="color:var(--red)">⚔️ Crypto Attacks</h4>
+        <div class="card-body">
+          🔑 <b>Brute Force</b> — try all keys<br>
+          📖 <b>Dictionary Attack</b> — common passwords<br>
+          🔤 <b>Known Plaintext</b> — attacker knows P & C<br>
+          🎯 <b>Chosen Plaintext</b> — attacker chooses P<br>
+          🕐 <b>Timing Attack</b> — measure execution time<br>
+          🔢 <b>Birthday Attack</b> — hash collisions
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end u2-body -->
+</div><!-- end unit-wrap -->
+
+
+<!-- ════════════════════════ UNIT III ════════════════════════ -->
+<div class="unit-wrap">
+<div class="unit-header u3-h">📙 Unit III — Integrity, Authentication & Non-Repudiation</div>
+<div class="unit-body u3-body">
+
+  <!-- Hash Functions -->
+  <div class="topic">
+    <div class="topic-title" style="color:var(--purple)">🟣 Hash Functions — MD5 & SHA</div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0;">
+      <div style="border:2.5px solid var(--purple);border-radius:8px;padding:8px 14px;background:#f8f0ff;font-family:'Patrick Hand',cursive;font-size:1rem;color:var(--purple);font-weight:bold;">📝 "Hello"</div>
+      <span class="arrow" style="color:var(--purple)">→</span>
+      <div class="hash-fn" style="border-color:var(--purple)">SHA-<br>256</div>
+      <span class="arrow" style="color:var(--purple)">→</span>
+      <div style="border:2.5px solid var(--purple);border-radius:8px;padding:8px 12px;background:#ede0ff;font-family:'Patrick Hand',cursive;font-size:0.8rem;color:#5a1e9a;word-break:break-all;max-width:250px;">185f8db32921bd46d39f6a43<br>db8a6ce4a56a2a0de40923cd<br>(256-bit fixed output)</div>
+    </div>
+    <div class="grid2" style="margin-top:10px;">
+      <div class="card" style="border-color:var(--purple);">
+        <h4 style="color:var(--purple)">🔍 MD5 vs SHA Comparison</h4>
+        <div class="card-body">
+          <b>MD5:</b> 128-bit output — ⚠️ BROKEN (collisions found)<br>
+          <b>SHA-1:</b> 160-bit output — ⚠️ Deprecated<br>
+          <b>SHA-256:</b> 256-bit output — ✅ Secure<br>
+          <b>SHA-512:</b> 512-bit output — ✅ Very Secure
+        </div>
+      </div>
+      <div class="card" style="border-color:var(--purple);">
+        <h4 style="color:var(--purple)">⚡ Hash Properties</h4>
+        <div class="card-body">
+          ✅ <b>One-way</b> — can't reverse hash → input<br>
+          ✅ <b>Deterministic</b> — same input = same hash<br>
+          ✅ <b>Avalanche effect</b> — 1 bit change → totally different hash<br>
+          ✅ <b>Collision resistant</b> — no two inputs same hash
+        </div>
+      </div>
+    </div>
+    <div class="note">📝 Uses: Password storage, file integrity, blockchain, digital certificates, HMAC</div>
+  </div>
+
+  <hr class="doodle-line">
+
+  <!-- MAC -->
+  <div class="topic">
+    <div class="topic-title" style="color:var(--purple)">🔑 MAC — Message Authentication Code</div>
+    <div class="flow">
+      <div class="flow-block b-purple bg-purple">📨 Message M</div>
+      <span class="arrow" style="color:var(--purple)">→</span>
+      <div class="flow-block b-purple" style="display:flex;align-items:center;gap:4px;">MAC Algorithm<br><small>+ Secret Key K</small></div>
+      <span class="arrow" style="color:var(--purple)">→</span>
+      <div class="flow-block b-purple bg-purple">🏷️ MAC Tag</div>
+      <span class="arrow" style="color:var(--purple)">→</span>
+      <div style="font-family:'Patrick Hand',cursive;font-size:0.9rem;color:#555">Send (M + MAC) together</div>
+    </div>
+    <div style="margin-top:8px;" class="flow">
+      <div class="flow-block b-green bg-green" style="font-size:0.9rem">Receiver computes MAC'</div>
+      <span class="arrow" style="color:var(--green)">→</span>
+      <div class="flow-block b-green" style="font-size:0.9rem">Compare MAC' == MAC?</div>
+      <span class="arrow" style="color:var(--green)">→</span>
+      <div class="flow-block b-green bg-green" style="font-size:0.9rem">✅ Authentic if equal</div>
+    </div>
+    <div class="grid2" style="margin-top:10px;">
+      <div class="card" style="border-color:var(--purple);">
+        <h4 style="color:var(--purple)">HMAC — Hash-based MAC</h4>
+        <div class="card-body">
+          <span class="formula f-purple">HMAC(K,M) = H((K⊕opad) || H((K⊕ipad)||M))</span><br>
+          Uses hash function + secret key.<br>
+          More secure than plain MAC.<br>
+          Used in: TLS, JWT tokens, APIs
+        </div>
+      </div>
+      <div class="card" style="border-color:var(--purple);">
+        <h4 style="color:var(--purple)">MAC vs Hash vs Encryption</h4>
+        <div class="card-body">
+          🔐 <b>Hash</b> — integrity only, no key<br>
+          🔑 <b>MAC</b> — integrity + authentication (shared key)<br>
+          🔒 <b>Encryption</b> — confidentiality<br>
+          🖊️ <b>Digital Sig</b> — integrity + non-repudiation
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="doodle-line">
+
+  <!-- Digital Signatures RSA -->
+  <div class="topic">
+    <div class="topic-title" style="color:var(--purple)">✍️ Digital Signature using RSA</div>
+    <div class="grid2">
+      <div>
+        <div style="font-family:'Permanent Marker',cursive;font-size:1rem;color:var(--purple);margin-bottom:8px">📤 Signing (by Sender)</div>
+        <div class="flow" style="flex-direction:column;align-items:stretch;gap:5px;">
+          <div class="flow-block b-purple bg-purple">📨 Message M</div>
+          <span class="down-arrow" style="color:var(--purple)">↓</span>
+          <div class="flow-block b-purple">Hash(M) → digest h</div>
+          <span class="down-arrow" style="color:var(--purple)">↓</span>
+          <div class="flow-block b-purple bg-purple">Sign: S = h<sup>d</sup> mod n<br><small>(use Private Key)</small></div>
+          <span class="down-arrow" style="color:var(--purple)">↓</span>
+          <div class="flow-block b-teal bg-teal">📤 Send (M, S)</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'Permanent Marker',cursive;font-size:1rem;color:var(--green);margin-bottom:8px">📥 Verification (by Receiver)</div>
+        <div class="flow" style="flex-direction:column;align-items:stretch;gap:5px;">
+          <div class="flow-block b-teal bg-teal">📥 Receive (M, S)</div>
+          <span class="down-arrow" style="color:var(--green)">↓</span>
+          <div class="flow-block b-green bg-green">Recover: h' = S<sup>e</sup> mod n<br><small>(use Public Key)</small></div>
+          <span class="down-arrow" style="color:var(--green)">↓</span>
+          <div class="flow-block b-green">Compute Hash(M) → h</div>
+          <span class="down-arrow" style="color:var(--green)">↓</span>
+          <div class="flow-block b-green bg-green">h == h' ? ✅ Valid!</div>
+        </div>
+      </div>
+    </div>
+    <div class="note">📝 Provides Authentication + Integrity + Non-Repudiation! Sender can't deny signing!</div>
+  </div>
+
+  <hr class="doodle-line">
+
+  <!-- DSA -->
+  <div class="topic">
+    <div class="topic-title" style="color:var(--purple)">📐 DSA — Digital Signature Algorithm</div>
+    <div class="grid2">
+      <div class="card" style="border-color:var(--purple);">
+        <h4 style="color:var(--purple)">How DSA Works</h4>
+        <div class="card-body">
+          Based on discrete logarithm problem.<br>
+          US Government standard (FIPS 186).<br>
+          Signature = pair (r, s)<br>
+          Uses prime p, q, generator g<br>
+          Private key: x &nbsp;&nbsp; Public key: y = gˣ mod p
+        </div>
+      </div>
+      <div class="card" style="border-color:var(--purple);">
+        <h4 style="color:var(--purple)">RSA vs DSA</h4>
+        <div class="card-body">
+          <b>RSA:</b> Both encrypt AND sign<br>
+          <b>DSA:</b> Only for digital signatures<br>
+          <b>RSA:</b> Slower verification<br>
+          <b>DSA:</b> Faster signing, slower verification<br>
+          <b>Both:</b> Used in SSL/TLS certificates
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="doodle-line">
+
+  <!-- Biometric -->
+  <div class="topic">
+    <div class="topic-title" style="color:var(--purple)">🫵 Biometric Authentication</div>
+    <div class="grid3">
+      <div class="card" style="border-color:var(--purple);">
+        <h4 style="color:var(--purple)">👆 Physiological</h4>
+        <div class="card-body">
+          Fingerprint 🖐️<br>
+          Face recognition 😊<br>
+          Iris scan 👁️<br>
+          Retina scan<br>
+          Hand geometry
+        </div>
+      </div>
+      <div class="card" style="border-color:var(--purple);">
+        <h4 style="color:var(--purple)">🚶 Behavioral</h4>
+        <div class="card-body">
+          Keystroke dynamics ⌨️<br>
+          Voice recognition 🎙️<br>
+          Signature dynamics ✍️<br>
+          Gait analysis 🚶<br>
+          Mouse movements
+        </div>
+      </div>
+      <div class="card" style="border-color:var(--purple);">
+        <h4 style="color:var(--purple)">⚙️ Auth Flow</h4>
+        <div class="card-body">
+          1. Enroll & store template<br>
+          2. Scan biometric input<br>
+          3. Extract features<br>
+          4. Compare with template<br>
+          5. Match? ✅ Grant access
+        </div>
+      </div>
+    </div>
+    <div class="note">📝 FAR (False Accept Rate) and FRR (False Reject Rate) are key metrics for biometric systems</div>
+  </div>
+
+</div><!-- end u3-body -->
+</div><!-- end unit-wrap -->
+
+
+<!-- ════════════════════════ UNIT IV ════════════════════════ -->
+<div class="unit-wrap">
+<div class="unit-header u4-h">📕 Unit IV — PKI, Smart Cards & Firewalls</div>
+<div class="unit-body u4-body">
+
+  <!-- PKI -->
+  <div class="topic">
+    <div class="topic-title" style="color:var(--red)">🔏 PKI — Public Key Infrastructure</div>
+    <div class="pki-chain">
+      <div class="pki-box">Root CA<br>🏛️ (Trust Anchor)</div>
+      <span class="arrow" style="color:var(--red)">→</span>
+      <div class="pki-box">Intermediate CA<br>🏢</div>
+      <span class="arrow" style="color:var(--red)">→</span>
+      <div class="pki-box">End Entity<br>Certificate 📜</div>
+      <span class="arrow" style="color:var(--red)">→</span>
+      <div class="pki-box">User/Server<br>🖥️👩</div>
+    </div>
+    <div class="grid2" style="margin-top:10px;">
+      <div class="card" style="border-color:var(--red);">
+        <h4 style="color:var(--red)">🏛️ Digital Certificates (X.509)</h4>
+        <div class="card-body">
+          Certificate contains:<br>
+          📋 Owner's name & public key<br>
+          🔏 CA's digital signature<br>
+          📅 Validity period<br>
+          🔢 Serial number<br>
+          🌐 Subject Alternative Name (SAN)
+        </div>
+      </div>
+      <div class="card" style="border-color:var(--red);">
+        <h4 style="color:var(--red)">🏢 Certifying Authority (CA)</h4>
+        <div class="card-body">
+          Trusted third party that issues certificates.<br>
+          Verifies identity before issuing.<br>
+          Maintains Certificate Revocation List (CRL).<br>
+          Examples: DigiCert, Let's Encrypt, VeriSign<br>
+          OCSP — Online Certificate Status Protocol
+        </div>
+      </div>
+    </div>
+
+    <!-- POP Key Interface -->
+    <div class="card" style="border-color:var(--red);margin-top:10px;">
+      <h4 style="color:var(--red)">🔑 POP — Proof of Possession Key Interface</h4>
+      <div class="card-body">
+        Proves the user actually possesses the private key corresponding to the public key in the certificate.<br>
+        Methods: <b>Signature-based POP</b> (sign a challenge), <b>Encryption-based POP</b> (decrypt a challenge), <b>Key agreement POP</b>.<br>
+        Used in certificate enrollment protocols like CRMF/CMP.
+      </div>
+    </div>
+  </div>
+
+  <hr class="doodle-line">
+
+  <!-- Firewalls -->
+  <div class="topic">
+    <div class="topic-title" style="color:var(--red)">🔥 Firewalls — System Security</div>
+    <div class="flow">
+      <div class="flow-block b-blue bg-blue">🌐 Internet<br>(Untrusted)</div>
+      <span class="arrow" style="color:var(--red)">→</span>
+      <div style="border:3px solid var(--red);border-radius:8px;padding:10px 16px;background:#fce8e7;font-family:'Permanent Marker',cursive;color:var(--red);text-align:center;font-size:1.1rem;">🔥<br>FIREWALL<br><span style="font-size:0.75rem;font-family:'Patrick Hand',cursive;">Block / Allow rules</span></div>
+      <span class="arrow" style="color:var(--green)">→</span>
+      <div class="flow-block b-green bg-green">🏠 Internal<br>Network (Safe)</div>
+    </div>
+    <div class="grid3" style="margin-top:10px;">
+      <div class="card" style="border-color:var(--red);">
+        <h4 style="color:var(--red)">📦 Packet Filter</h4>
+        <div class="card-body">
+          Inspects IP headers.<br>
+          Rules based on src/dest IP, port, protocol.<br>
+          <b>Stateless</b> — no connection memory.<br>
+          Fast but limited!
+        </div>
+      </div>
+      <div class="card" style="border-color:var(--red);">
+        <h4 style="color:var(--red)">🔍 Stateful Inspection</h4>
+        <div class="card-body">
+          Tracks TCP connection state.<br>
+          Maintains connection table.<br>
+          More secure than packet filter.<br>
+          Knows if packet is NEW or ESTABLISHED
+        </div>
+      </div>
+      <div class="card" style="border-color:var(--red);">
+        <h4 style="color:var(--red)">🖥️ Application Gateway</h4>
+        <div class="card-body">
+          Works at application layer.<br>
+          Acts as proxy server.<br>
+          Deep packet inspection.<br>
+          Understands HTTP, FTP, SMTP etc.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="doodle-line">
+
+  <!-- VPN -->
+  <div class="topic">
+    <div class="topic-title" style="color:var(--red)">🛡️ VPN — Virtual Private Network</div>
+    <div class="tunnel">
+      <div class="tunnel-box" style="border-color:var(--blue);color:var(--blue);background:#e8f0fc">🏠 User<br>(Home)</div>
+      <span class="arrow" style="color:var(--red)">→</span>
+      <div class="tunnel-box" style="border-color:var(--red);color:var(--red);background:#fce8e7;border-style:dashed;">🔐 Encrypted<br>Tunnel</div>
+      <span class="arrow" style="color:var(--red)">→</span>
+      <div class="tunnel-box" style="border-color:var(--orange);color:var(--orange);background:#fff0e0">🔒 VPN<br>Server</div>
+      <span class="arrow" style="color:var(--red)">→</span>
+      <div class="tunnel-box" style="border-color:var(--green);color:var(--green);background:#e6f9e8">🏢 Corporate<br>Network</div>
+    </div>
+    <div class="grid2">
+      <div class="card" style="border-color:var(--red);">
+        <h4 style="color:var(--red)">VPN Protocols</h4>
+        <div class="card-body">
+          🔵 <b>IPSec</b> — network layer, strong encryption<br>
+          🟢 <b>SSL/TLS</b> — application layer, web-based<br>
+          🟠 <b>OpenVPN</b> — open source, flexible<br>
+          🟣 <b>WireGuard</b> — modern, fast, simple
+        </div>
+      </div>
+      <div class="card" style="border-color:var(--red);">
+        <h4 style="color:var(--red)">VPN Modes</h4>
+        <div class="card-body">
+          👤 <b>Remote Access</b> — user to network<br>
+          🏢 <b>Site-to-Site</b> — network to network<br>
+          📱 <b>Client VPN</b> — device to server<br>
+          Tunneling: encapsulates encrypted packets inside normal packets
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="doodle-line">
+
+  <!-- Smart Cards -->
+  <div class="topic">
+    <div class="topic-title" style="color:var(--brown)">💳 Smart Cards & Zero Knowledge Protocols</div>
+    <div class="grid2">
+      <div class="sc-box">
+        <div style="font-family:'Permanent Marker',cursive;color:var(--brown);font-size:1.1rem;margin-bottom:10px;">💳 Smart Card Anatomy</div>
+        <div class="card-body" style="font-family:'Patrick Hand',cursive;font-size:0.95rem;">
+          Contains: <b>Microprocessor + Memory (ROM/RAM/EEPROM)</b><br>
+          📡 Contact or contactless interface<br>
+          🔑 Stores cryptographic keys securely<br>
+          🛡️ Tamper-resistant hardware<br>
+          Types: EMV cards, SIM cards, ID cards, transit cards
+        </div>
+        <div class="flow" style="margin-top:10px;">
+          <div class="flow-block b-brown bg-orange" style="border-color:var(--brown);color:var(--brown);font-size:0.85rem;">💳 Card<br>Inserted</div>
+          <span class="arrow" style="color:var(--brown)">→</span>
+          <div class="flow-block b-brown" style="border-color:var(--brown);color:var(--brown);font-size:0.85rem;">Mutual<br>Auth</div>
+          <span class="arrow" style="color:var(--brown)">→</span>
+          <div class="flow-block b-green bg-green" style="font-size:0.85rem;">✅ Access<br>Granted</div>
+        </div>
+      </div>
+      <div class="card" style="border-color:var(--purple);">
+        <h4 style="color:var(--purple)">🧙 Zero Knowledge Proof (ZKP)</h4>
+        <div class="card-body">
+          Prover convinces Verifier they know a secret <b>without revealing the secret!</b><br><br>
+          🎮 Classic example: Peggy knows path in a cave, Victor verifies without seeing the path.<br><br>
+          Properties:<br>
+          ✅ <b>Completeness</b> — honest prover always convinces<br>
+          ✅ <b>Soundness</b> — cheater can't fool verifier<br>
+          ✅ <b>Zero-Knowledge</b> — no info leaked<br><br>
+          Used in: Smart cards, zkSNARKs, blockchain privacy
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-color:var(--brown);margin-top:10px;">
+      <h4 style="color:var(--brown)">⚔️ Attacks on Smart Cards</h4>
+      <div class="grid3" style="margin-top:8px;">
+        <div style="font-family:'Patrick Hand',cursive;font-size:0.9rem;padding:8px;background:#fdf5ee;border-radius:6px;border:1.5px solid var(--brown);">
+          ⚡ <b>Power Analysis (SPA/DPA)</b><br>Measures power consumption to extract keys
+        </div>
+        <div style="font-family:'Patrick Hand',cursive;font-size:0.9rem;padding:8px;background:#fdf5ee;border-radius:6px;border:1.5px solid var(--brown);">
+          ⏱️ <b>Timing Attack</b><br>Measures time to execute operations to infer secrets
+        </div>
+        <div style="font-family:'Patrick Hand',cursive;font-size:0.9rem;padding:8px;background:#fdf5ee;border-radius:6px;border:1.5px solid var(--brown);">
+          🔧 <b>Fault Injection</b><br>Induces errors via voltage glitches, laser, EM fields
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end u4-body -->
+</div><!-- end unit-wrap -->
+
+
+<!-- ════════════════════════ UNIT V ════════════════════════ -->
+<div class="unit-wrap">
+<div class="unit-header u5-h">📒 Unit V — Applications of Network Security</div>
+<div class="unit-body u5-body">
+
+  <!-- Kerberos -->
+  <div class="topic">
+    <div class="topic-title" style="color:var(--orange)">🎫 Kerberos Authentication Protocol</div>
+    <div style="font-family:'Patrick Hand',cursive;font-size:0.92rem;color:#555;margin-bottom:8px;">Ticket-based authentication — no passwords sent over network!</div>
+    <div class="kerb-grid">
+      <div class="card" style="border-color:var(--orange);">
+        <h4 style="color:var(--orange)">Step 1: AS Exchange</h4>
+        <div class="card-body">
+          👤 Client → AS (Auth Server)<br>
+          Send: Username<br>
+          Receive: <b>TGT</b> (Ticket Granting Ticket)<br>
+          encrypted with client's password hash
+        </div>
+      </div>
+      <div class="card" style="border-color:var(--orange);">
+        <h4 style="color:var(--orange)">Step 2: TGS Exchange</h4>
+        <div class="card-body">
+          👤 Client → TGS (Ticket Granting Server)<br>
+          Send: TGT + requested service<br>
+          Receive: <b>Service Ticket (ST)</b><br>
+          encrypted with service's key
+        </div>
+      </div>
+      <div class="card" style="border-color:var(--orange);">
+        <h4 style="color:var(--orange)">Step 3: Client-Server</h4>
+        <div class="card-body">
+          👤 Client → Application Server<br>
+          Send: Service Ticket (ST)<br>
+          Server decrypts → verifies<br>
+          ✅ <b>Access Granted!</b>
+        </div>
+      </div>
+    </div>
+    <div class="flow" style="margin-top:10px;">
+      <div class="flow-block b-orange bg-orange" style="font-size:0.9rem">👤 Client</div>
+      <span class="arrow" style="color:var(--orange)">⇄</span>
+      <div class="flow-block b-orange" style="font-size:0.9rem">🏛️ AS<br>Auth Server</div>
+      <span class="arrow" style="color:var(--orange)">⇄</span>
+      <div class="flow-block b-orange" style="font-size:0.9rem">🎫 TGS<br>Ticket Server</div>
+      <span class="arrow" style="color:var(--orange)">⇄</span>
+      <div class="flow-block b-green bg-green" style="font-size:0.9rem">🖥️ App<br>Server</div>
+    </div>
+    <div class="note">📝 Kerberos uses symmetric key crypto (AES). Uses timestamps to prevent replay attacks. Default in Windows AD!</div>
+  </div>
+
+  <hr class="doodle-line">
+
+  <!-- SSL/TLS -->
+  <div class="topic">
+    <div class="topic-title" style="color:var(--orange)">🌐 SSL / TLS — Web Security Protocol</div>
+    <div class="grid2">
+      <div class="card" style="border-color:var(--orange);">
+        <h4 style="color:var(--orange)">🤝 TLS Handshake</h4>
+        <div class="card-body">
+          1️⃣ Client Hello — supported ciphers, random<br>
+          2️⃣ Server Hello — chosen cipher, certificate<br>
+          3️⃣ Client verifies certificate (CA chain)<br>
+          4️⃣ Key Exchange (RSA or DH)<br>
+          5️⃣ Both compute session key<br>
+          6️⃣ Finished — encrypted channel ready! 🔐
+        </div>
+      </div>
+      <div class="card" style="border-color:var(--orange);">
+        <h4 style="color:var(--orange)">📋 TLS Protocol Stack</h4>
+        <div class="flow" style="flex-direction:column;gap:5px;align-items:stretch;">
+          <div class="flow-block b-orange" style="text-align:center;font-size:0.9rem">Application (HTTP, FTP, SMTP)</div>
+          <span class="down-arrow" style="color:var(--orange)">↕</span>
+          <div class="flow-block b-orange bg-orange" style="text-align:center;font-size:0.9rem">TLS Record Layer (encrypt/decrypt)</div>
+          <span class="down-arrow" style="color:var(--orange)">↕</span>
+          <div class="flow-block b-orange" style="text-align:center;font-size:0.9rem">TLS Handshake Protocol</div>
+          <span class="down-arrow" style="color:var(--orange)">↕</span>
+          <div class="flow-block b-blue bg-blue" style="text-align:center;font-size:0.9rem">TCP / IP Transport</div>
+        </div>
+      </div>
+    </div>
+    <div class="note">📝 SSL 3.0 is deprecated! Use TLS 1.2 or TLS 1.3. HTTPS = HTTP over TLS. Provides confidentiality + authentication + integrity!</div>
+  </div>
+
+  <hr class="doodle-line">
+
+  <!-- IPSec -->
+  <div class="topic">
+    <div class="topic-title" style="color:var(--orange)">🔐 IPSec — IP Security Protocol</div>
+    <div class="grid2">
+      <div class="card" style="border-color:var(--orange);">
+        <h4 style="color:var(--orange)">📦 IPSec Protocols</h4>
+        <div class="card-body">
+          <b>AH (Authentication Header)</b><br>
+          → Provides Integrity + Authentication<br>
+          → No encryption of payload<br><br>
+          <b>ESP (Encapsulating Security Payload)</b><br>
+          → Provides Confidentiality + Integrity + Auth<br>
+          → Encrypts the payload
+        </div>
+      </div>
+      <div class="card" style="border-color:var(--orange);">
+        <h4 style="color:var(--orange)">🚇 IPSec Modes</h4>
+        <div class="card-body">
+          <b>Transport Mode:</b><br>
+          → Encrypts only payload<br>
+          → Original IP header preserved<br>
+          → Used for host-to-host<br><br>
+          <b>Tunnel Mode:</b><br>
+          → Encrypts entire IP packet<br>
+          → New IP header added<br>
+          → Used for VPNs (gateway-to-gateway)
+        </div>
+      </div>
+    </div>
+    <div class="flow" style="margin-top:10px;flex-wrap:wrap;">
+      <div class="flow-block b-blue bg-blue" style="font-size:0.9rem">Original<br>IP Packet</div>
+      <span class="arrow" style="color:var(--orange)">→</span>
+      <div class="flow-block b-orange bg-orange" style="font-size:0.9rem">IKE<br>Key Exchange</div>
+      <span class="arrow" style="color:var(--orange)">→</span>
+      <div class="flow-block b-orange" style="font-size:0.9rem">SA<br>(Security Assoc.)</div>
+      <span class="arrow" style="color:var(--orange)">→</span>
+      <div class="flow-block b-orange bg-orange" style="font-size:0.9rem">ESP/AH<br>Applied</div>
+      <span class="arrow" style="color:var(--orange)">→</span>
+      <div class="flow-block b-green bg-green" style="font-size:0.9rem">🔒 Secure<br>Packet</div>
+    </div>
+  </div>
+
+  <hr class="doodle-line">
+
+  <!-- Electronic Payments -->
+  <div class="topic">
+    <div class="topic-title" style="color:var(--orange)">💳 Electronic Payments, E-Cash & Micro Payments</div>
+    <div class="grid3">
+      <div class="card" style="border-color:var(--green);">
+        <h4 style="color:var(--green)">💻 E-Commerce Payment</h4>
+        <div class="card-body">
+          Customer → Merchant → Payment Gateway → Bank<br><br>
+          Uses SSL/TLS for transmission.<br>
+          Credit card details encrypted.<br>
+          3D Secure (3DS) for extra auth.<br>
+          PCI-DSS compliance required.
+        </div>
+      </div>
+      <div class="card" style="border-color:var(--teal);">
+        <h4 style="color:var(--teal)">💰 E-Cash (Digital Cash)</h4>
+        <div class="card-body">
+          Electronic equivalent of physical cash.<br>
+          <b>Anonymous</b> — like real cash!<br>
+          Uses <b>blind signatures</b> (Chaum protocol).<br>
+          Bank issues signed digital coins.<br>
+          Can't trace who spent which coin.
+        </div>
+      </div>
+      <div class="card" style="border-color:var(--orange);">
+        <h4 style="color:var(--orange)">🪙 Micro Payments</h4>
+        <div class="card-body">
+          Very small transactions (< $1).<br>
+          Need low overhead protocols.<br>
+          Examples: Pay-per-article, streaming bits.<br>
+          Protocols: HashCash, PayWord, MicroMint.<br>
+          Also: Lightning Network (Bitcoin)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="doodle-line">
+
+  <!-- SET -->
+  <div class="topic">
+    <div class="topic-title" style="color:var(--orange)">🛒 SET — Secure Electronic Transaction</div>
+    <div class="grid2">
+      <div class="card" style="border-color:var(--orange);">
+        <h4 style="color:var(--orange)">🎭 SET Participants</h4>
+        <div class="card-body">
+          👤 <b>Cardholder</b> — buyer<br>
+          🏪 <b>Merchant</b> — seller<br>
+          🏦 <b>Issuer</b> — cardholder's bank<br>
+          🏛️ <b>Acquirer</b> — merchant's bank<br>
+          🔏 <b>CA</b> — issues digital certificates<br>
+          💳 <b>Payment Gateway</b> — connects networks
+        </div>
+      </div>
+      <div class="card" style="border-color:var(--orange);">
+        <h4 style="color:var(--orange)">🔐 SET Security Features</h4>
+        <div class="card-body">
+          ✅ <b>Dual Signature</b> — merchant sees order, bank sees payment info (neither sees both!)<br>
+          ✅ Cardholder authentication via certificate<br>
+          ✅ Merchant authentication via certificate<br>
+          ✅ DES for bulk encryption<br>
+          ✅ RSA for key exchange
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="doodle-line">
+
+  <!-- Case Studies -->
+  <div class="topic">
+    <div class="topic-title" style="color:var(--orange)">🏢 Case Studies — .NET & J2EE Security</div>
+    <div class="grid2">
+      <div class="card" style="border-color:var(--blue);">
+        <h4 style="color:var(--blue)">🔷 .NET Security Model</h4>
+        <div class="card-body">
+          <b>Code Access Security (CAS)</b> — controls what code can do<br>
+          <b>Role-Based Security</b> — user roles & permissions<br>
+          <b>Cryptography:</b> System.Security.Cryptography namespace<br>
+          AES, RSA, SHA, HMAC built-in<br>
+          <b>ASP.NET:</b> Forms auth, Windows auth, SSL<br>
+          <b>Claims-based identity</b> — modern approach
+        </div>
+      </div>
+      <div class="card" style="border-color:var(--red);">
+        <h4 style="color:var(--red)">☕ J2EE Security Model</h4>
+        <div class="card-body">
+          <b>JAAS</b> — Java Authentication & Authorization Service<br>
+          <b>JSSE</b> — Java Secure Socket Extension (SSL/TLS)<br>
+          <b>JCE</b> — Java Cryptography Extension<br>
+          <b>Declarative Security</b> — in deployment descriptor<br>
+          <b>Programmatic Security</b> — in code<br>
+          Servlet containers handle authentication
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end u5-body -->
+</div><!-- end unit-wrap -->
+
+<!-- ═══════════════ QUICK REFERENCE SUMMARY ═══════════════ -->
+<hr class="doodle-line">
+<div style="text-align:center;margin-bottom:16px;">
+  <div style="font-family:'Permanent Marker',cursive;font-size:1.5rem;color:var(--navy)">📊 Master Quick Reference Table</div>
+</div>
+<div style="overflow-x:auto;">
+  <table style="width:100%;border-collapse:collapse;font-family:'Patrick Hand',cursive;font-size:0.9rem;">
+    <tr style="background:var(--navy);color:white;">
+      <th style="padding:9px 12px;text-align:left;font-family:'Permanent Marker',cursive;">Topic</th>
+      <th style="padding:9px 12px;text-align:left;font-family:'Permanent Marker',cursive;">Unit</th>
+      <th style="padding:9px 12px;text-align:left;font-family:'Permanent Marker',cursive;">Key Points</th>
+      <th style="padding:9px 12px;text-align:left;font-family:'Permanent Marker',cursive;">Use Case</th>
+    </tr>
+    <tr style="background:#e8f0fc;"><td style="padding:7px 12px;border:1.5px solid #c8d0e8">🔵 DES</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">II</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">Symmetric, 56-bit key, 16 Feistel rounds</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">⚠️ Legacy only</td></tr>
+    <tr><td style="padding:7px 12px;border:1.5px solid #c8d0e8">🟢 3DES</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">II</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">EDE mode, 168-bit, 3× DES operations</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">Banking (legacy)</td></tr>
+    <tr style="background:#e8f0fc;"><td style="padding:7px 12px;border:1.5px solid #c8d0e8">🟩 AES</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">II</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">Symmetric, 128/192/256-bit, 128-bit block</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">✅ WPA2, TLS, files</td></tr>
+    <tr><td style="padding:7px 12px;border:1.5px solid #c8d0e8">🔴 RSA</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">II</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">Asymmetric, public/private key pair</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">✅ HTTPS, email</td></tr>
+    <tr style="background:#e8f0fc;"><td style="padding:7px 12px;border:1.5px solid #c8d0e8">🟣 ECC</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">II</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">Asymmetric, smaller keys, elliptic curves</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">✅ Mobile, IoT, TLS 1.3</td></tr>
+    <tr><td style="padding:7px 12px;border:1.5px solid #c8d0e8">🟠 Diffie-Hellman</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">II</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">Key exchange, discrete log problem</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">✅ TLS handshake</td></tr>
+    <tr style="background:#e8f0fc;"><td style="padding:7px 12px;border:1.5px solid #c8d0e8">🟣 SHA-256/MD5</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">III</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">Hash function, one-way, fixed output</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">✅ Passwords, blockchain</td></tr>
+    <tr><td style="padding:7px 12px;border:1.5px solid #c8d0e8">🔑 MAC/HMAC</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">III</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">Message authentication + integrity</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">✅ API auth, JWT</td></tr>
+    <tr style="background:#e8f0fc;"><td style="padding:7px 12px;border:1.5px solid #c8d0e8">✍️ Digital Sig RSA/DSA</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">III</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">Non-repudiation + authentication</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">✅ Certs, contracts</td></tr>
+    <tr><td style="padding:7px 12px;border:1.5px solid #c8d0e8">🔏 PKI/CA</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">IV</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">Certificate hierarchy, X.509</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">✅ HTTPS everywhere</td></tr>
+    <tr style="background:#e8f0fc;"><td style="padding:7px 12px;border:1.5px solid #c8d0e8">🔥 Firewall</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">IV</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">Packet filter / Stateful / App gateway</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">✅ Network protection</td></tr>
+    <tr><td style="padding:7px 12px;border:1.5px solid #c8d0e8">💳 Smart Card/ZKP</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">IV</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">Tamper-resistant, zero knowledge proofs</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">✅ Banking, ID cards</td></tr>
+    <tr style="background:#e8f0fc;"><td style="padding:7px 12px;border:1.5px solid #c8d0e8">🎫 Kerberos</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">V</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">Ticket-based auth, AS+TGS+Service</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">✅ Windows AD, SSO</td></tr>
+    <tr><td style="padding:7px 12px;border:1.5px solid #c8d0e8">🌐 SSL/TLS</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">V</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">Handshake → session key → encrypted channel</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">✅ All HTTPS traffic</td></tr>
+    <tr style="background:#e8f0fc;"><td style="padding:7px 12px;border:1.5px solid #c8d0e8">🔐 IPSec</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">V</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">AH + ESP, Transport/Tunnel mode</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">✅ VPNs, site-to-site</td></tr>
+    <tr><td style="padding:7px 12px;border:1.5px solid #c8d0e8">🛒 SET</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">V</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">Dual signature, e-commerce security</td><td style="padding:7px 12px;border:1.5px solid #c8d0e8">E-commerce</td></tr>
+  </table>
+</div>
+
+<div style="text-align:center;margin-top:24px;font-family:'Permanent Marker',cursive;font-size:1rem;color:#aaa;">
+  ✏️ Osmania University MCA — PEC321 Network Security — 2025-2026 🔐
+</div>
+
+</div><!-- end .content -->
+</div><!-- end .notebook -->
+</body>
+</html>
